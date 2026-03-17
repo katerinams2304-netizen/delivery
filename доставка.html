@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империя вкуса | Доставка еды</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #fef9f0;
+            color: #2d1b0e;
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(145deg, #2d1b0e 0%, #4a2e1a 100%);
+            color: #ffd9a3;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #c69c6d;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #4a2e1a;
+            color: #f5e6cc;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #e1b47e;
+        }
+
+        .cart {
+            background: #4f3320;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: bold;
+            border: 1px solid #b5855a;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .cart span {
+            font-size: 1.3rem;
+            color: #ffcd94;
+        }
+
+        .cart button {
+            background: #d4a373;
+            border: none;
+            color: #2d1b0e;
+            font-weight: 800;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .cart button:hover {
+            background: #f8c48c;
+            transform: scale(1.05);
+        }
+
+        /* Герой */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-bottom: 5px solid #b5855a;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 0 #2d1b0e;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            background: rgba(45, 27, 14, 0.7);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* Категории меню */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 5% 1rem;
+        }
+
+        .category-btn {
+            background: #fff3e0;
+            border: 2px solid #b5855a;
+            color: #4a2e1a;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .category-btn:hover {
+            background: #d4a373;
+            color: #2d1b0e;
+            transform: translateY(-3px);
+        }
+
+        .category-btn.active {
+            background: #4a2e1a;
+            color: #ffd9a3;
+            border-color: #ffd9a3;
+        }
+
+        /* Меню */
+        .menu-section {
+            padding: 1rem 5% 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .menu-section h3 {
+            font-size: 2.5rem;
+            color: #4a2e1a;
+            border-bottom: 4px solid #d4a373;
+            display: inline-block;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px 30px 20px 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(87, 52, 24, 0.2);
+            transition: 0.25s;
+            border: 1px solid #ecd6b9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(156, 91, 37, 0.3);
+        }
+
+        .card-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.3rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #2d1b0e;
+        }
+
+        .card-desc {
+            color: #5f4d3b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #b14d1c;
+        }
+
+        .add-to-cart {
+            background: #4a2e1a;
+            border: none;
+            color: #ffd9a3;
+            font-size: 1.3rem;
+            font-weight: bold;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .add-to-cart:hover {
+            background: #754c2b;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* Корзина (модалка) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-cart {
+            background: #fff3e0;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 40px;
+            padding: 2rem;
+            border: 4px solid #b5855a;
+            box-shadow: 0 25px 40px black;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-cart h2 {
+            font-size: 2rem;
+            color: #2d1b0e;
+            border-bottom: 2px solid #d4a373;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-items {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            background: #fae1c3;
+            padding: 0.7rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+            align-items: center;
+        }
+
+        .cart-item-name {
+            font-size: 1.1rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: #9f4d1f;
+            min-width: 65px;
+            text-align: right;
+        }
+
+        .cart-item-remove {
+            background: #b14d1c;
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #4a2e1a;
+            text-align: right;
+            margin: 1.2rem 0 1.5rem;
+            border-top: 2px dashed #b5855a;
+            padding-top: 1rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            font-weight: 700;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #4a2e1a;
+            color: #f5e6cc;
+            border: 2px solid #b5855a;
+        }
+
+        .btn-primary:hover {
+            background: #6f4a2b;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #dbb58b;
+            color: #2d1b0e;
+        }
+
+        .btn-secondary:hover {
+            background: #c69c6d;
+        }
+
+        /* Оформление заказа (скрыто) */
+        .order-form-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #edd7bc;
+            border-radius: 30px;
+            display: none;
+        }
+
+        .order-form input, .order-form textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1rem;
+            border: 2px solid #b5855a;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: #fffcf5;
+        }
+
+        .order-form textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .form-row input {
+            flex: 1 1 200px;
+        }
+
+        .close-modal {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #4a2e1a;
+        }
+
+        /* Футер */
+        .footer {
+            background: #2d1b0e;
+            color: #e1b47e;
+            text-align: center;
+            padding: 2rem;
+            font-size: 1rem;
+            border-top: 4px solid #b5855a;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="logo">
+            <h1>ИМПЕРИЯ ВКУСА</h1>
+            <p>Быстро, вкусно и не дорого</p>
+        </div>
+        <div class="cart">
+            <span id="cart-count">0</span> ₽
+            <button id="open-cart">Корзина</button>
+        </div>
+    </header>
+
+    <!-- Герой -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Империя вкуса</h2>
+            <p>Быстрая доставка для всей семьи</p>
+        </div>
+    </section>
+
+    <!-- Категории меню -->
+    <div class="categories">
+        <button class="category-btn active" data-category="all">Все</button>
+        <button class="category-btn" data-category="drinks">Напитки</button>
+        <button class="category-btn" data-category="home-food">Домашняя еда</button>
+        <button class="category-btn" data-category="pizza">Пицца</button>
+        <button class="category-btn" data-category="shawarma">Шаурма, донар</button>
+    </div>
+
+    <!-- Меню -->
+    <section class="menu-section">
+        <h3>⚡ Наше меню</h3>
+        <div class="menu-grid" id="menu-grid">
+            <!-- Карточки добавляются через js -->
+        </div>
+    </section>
+
+    <!-- Модалка корзины -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-cart">
+            <button class="close-modal" id="close-cart">&times;</button>
+            <h2>Ваш заказ</h2>
+            <ul class="cart-items" id="cart-list"></ul>
+            <div class="cart-total" id="cart-total">0 ₽</div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="clear-cart">Очистить</button>
+                <button class="btn btn-primary" id="checkout-btn">Оформить доставку</button>
+            </div>
+            <!-- Форма оформления (скрыта) -->
+            <div id="order-form-container" class="order-form-container">
+                <h3 style="margin-bottom: 1rem;">Контактные данные</h3>
+                <form class="order-form" id="delivery-form">
+                    <div class="form-row">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="tel" placeholder="Телефон" required>
+                    </div>
+                    <input type="text" placeholder="Адрес доставки" required>
+                    <textarea rows="2" placeholder="Комментарий к заказу (этаж, домофон, пожелания)"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Подтвердить заказ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p>Империя вкуса © 2025 | Доставка еды ежедневно с 10:00 до 23:00</p>
+        <p style="margin-top: 0.5rem;">📞 +7 (999) 123-45-67</p>
+    </footer>
+
+    <script>
+        (function() {
+            // Меню (данные) - расширенное с категориями
+            const menuItems = [
+                // Пицца
+                { id: 1, name: 'Пицца Маргарита', desc: 'Томатный соус, моцарелла, базилик, оливковое масло', price: 480, img: 'https://ru.freepik.com/premium-photo/pizza-margarita-red-plate-red-background_41827896.htm#fromView=keyword&page=1&position=10&uuid=0f522310-3b69-41a0-a5a4-827b6b4cca5a&query=Итальянская+пицца+маргарита', category: 'pizza' },
+                { id: 2, name: 'Пицца Пепперони', desc: 'Острая пепперони, моцарелла, томатный соус', price: 550, img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+                { id: 3, name: 'Пицца Четыре сыра', desc: 'Моцарелла, пармезан, горгонзола, фета, сливочный соус', price: 620, img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+                { id: 4, name: 'Пицца Европейская', desc: 'Вутчина, грибы, помидор, лук, сыр, соус', price: 850, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 5, name: 'Пицца Неаполитансая', desc: 'Колбаса копченая, лук, болгарский перец, помидор, сыр, соус', price: 800, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 6, name: 'Пицца Ассорти', desc: 'Колбаса копченая, лук, сыр, болгарский перец,ветчина,куриное филе,грибы, соус', price: 800, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 7, name: 'Пицца Грибная', desc: 'Грибы, сыр, лук, соус, помидоры ,маслины', price: 800, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 8, name: 'Пицца Куриная', desc: 'Курица, грибы, сыр, лук, помидор, соус', price: 900, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 9, name: 'Пицца Шашлычная', desc: 'Шашлык, сыр, болгарский перец, помидор, лук, соус', price: 900, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 10, name: 'Пицца Охотничая', desc: 'Колбаса охотничая, грибы, помидор, лук, сыр, соус', price: 900, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 11, name: 'Пицца Овощная', desc: 'Помидор, маслины, грибы, огурец маринованный, перец болгарский, кабачок, баклажан, лук, соус', price: 850, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 12, name: 'Пицца Мясная', desc: 'Бекон, грудина, помидоры, маслины, сыр, грибы', price: 950, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				{ id: 13, name: 'Пицца Морская', desc: 'Кальмары, сыр, креветки, крабовые палочки, соус, помидоры', price: 1000, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'pizza' },
+				
+                // Шаурма, донар
+                { id: 14, name: 'Шаурма с курицей', desc: 'Курица гриль, свежие овощи, чесночный соус, лаваш', price: 100, img: 'https://images.unsplash.com/photo-1555072956-7758afb20e8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'shawarma' },
+                { id: 15, name: 'Шаурма с говядиной', desc: 'Говядина, овощи, острый соус, зелень', price: 100, img: 'https://images.unsplash.com/photo-1592417817098-8fd7d6db2e7c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'shawarma' },
+				{ id: 15, name: 'Шаурма с свининой', desc: 'Лаваш тоний, свинина, капуста, морковь,помидор по-Корейси, лук расный, соус', price: 100, img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'shawarma' },
+				{ id: 16, name: 'Брутч из свинины', desc: 'Лаваш тоний, свинина, картошка фри, морковь по Корейси, огурец, помидор,.лук, соус', price: 100, img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'shawarma' },
+				{ id: 17, name: 'Брутч из курици', desc: 'Лаваш тоний, курица, картошка фри, морковь по орейски, огурец, помидор, лук, соус', price: 100, img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'shawarma' },
+                { id: 18, name: 'Донар кебаб', desc: 'Говядина с пряностями, овощи, соус, в пите', price: 180, img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'shawarma' },
+				{ id: 19, name: 'Донар с свининой', desc: 'Лепешка, свинина, огурец, помидор, картофель, соус', price: 180, img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'shawarma' },
+				{ id: 20, name: 'Донар с курицей', desc: 'Лепешка, курица, огурец, помидор, картофель, соус', price: 180, img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'shawarma' }, 
+                
+                // Домашняя еда
+                { id: 21, name: 'Шурпа', desc: 'Говядина, морковь, болгарский перец, зелень, картофель, баклажан', price: 250, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+                { id: 22, name: 'Суп харчо', desc: ' ', price: 250, img: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+                { id: 23, name: 'Лагман', desc: 'Лапша, говядина, овощи, зелень', price: 250, img: 'https://images.unsplash.com/photo-1550304943-4f24f54ddde9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+                { id: 24, name: 'Бозбаш из говядины', desc: ' ', price: 250, img: 'https://images.unsplash.com/photo-1565711561500-49678a10a63f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+                { id: 25, name: 'Бозбаш из баранины', desc: 'Баранина с бульоном', price: 250, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 26, name: 'Солянка', desc: 'Колбаса копченая, зелень, ветина, картофель, маслины, сосиски, соленый огурец, лимон, сметана', price: 250, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 27, name: 'Солянка сибирсая', desc: 'Колбаса копченая, мясо, лимон, шампиньоны, картофель, маслиры, ветчина, зелень, соленый огурец, сметана', price: 250, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 28, name: 'Пельмени домашние', desc: 'Зелень, майонез, чеснок', price: 170, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 29, name: 'Пельмени', desc: 'Зелень, майонез', price: 150, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 30, name: 'Суп пити', desc: 'Баранина с соусом в горшочах', price: 350, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 31, name: 'Борщ, Щи', desc: ' ', price: 180, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 32, name: 'Кюфта', desc: 'Фриадельки, рис, картофель, морковь', price: 250, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 33, name: 'Фаршированный баклажан, помидор, болгарский перец', desc: ' ', price: 300, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 34, name: 'Долма', desc: 'Баранина и говядина в виноградных листьях', price: 280, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 35, name: 'Пельмени', desc: 'Без бульона с сыром, майонез или сметана', price: 150, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 36, name: 'Пельмени домашние', desc: 'Без бульона с сыром, майонез или сметана', price: 150, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 37, name: 'Яичница с сосисками', desc: ' ', price: 130, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 38, name: 'Котлеты домашние', desc: '2 шт', price: 100, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 39, name: 'Мясо по-французски', desc: 'Свинина, грибы, помидор, картофель, сыр, майонез', price: 350, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 40, name: 'Плов по-восточному', desc: ' ', price: 250, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 41, name: 'Гуляш с гарниром', desc: ' ', price: 200, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 42, name: 'Куриное жаркое по-домашнему', desc: ' ', price: 250, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 43, name: 'Мясо жаркое о-домашнему', desc: ' ', price: 250, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 44, name: 'Сосиски', desc: '2 шт', price: 100, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				{ id: 45, name: 'Манты', desc: '5 шт', price: 300, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+                { id: 46, name: 'Тава-кебаб', desc: 'Яичница, 2котлеты, соус, зелень', price: 200, img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'home-food' },
+				
+                // Напитки
+                { id: 47, name: 'Молочный коктейль', desc: 'Ваниль / шоколад / клубника, со взбитыми сливками', price: 290, img: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'drinks' },
+                { id: 48, name: 'Лимонад домашний', desc: 'Лимон/Малина/Мята, натуральный, свежий', price: 210, img: 'https://images.unsplash.com/photo-1621263764928-df1444c970e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'drinks' },
+                { id: 49, name: 'Чай в ассортименте', desc: 'Черный/Зеленый/Фруктовый/Имбирный', price: 120, img: 'https://images.unsplash.com/photo-1545795774-2b2a1b22b9a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'drinks' },
+                { id: 50, name: 'Кофе Американо', desc: 'Ароматный свежесваренный кофе', price: 150, img: 'https://images.unsplash.com/photo-1559525837-1e143d7c1b9f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'drinks' },
+                { id: 17, name: 'Сок свежевыжатый', desc: 'Апельсиновый / Грейпфрутовый / Морковный', price: 250, img: 'https://images.unsplash.com/photo-1613478225619-7ab2f7b575d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', category: 'drinks' }
+            ];
+
+            // Состояние корзины
+            let cart = JSON.parse(localStorage.getItem('imperiaCart')) || [];
+            let currentCategory = 'all';
+
+            // Элементы DOM
+            const menuGrid = document.getElementById('menu-grid');
+            const cartModal = document.getElementById('cart-modal');
+            const openCartBtn = document.getElementById('open-cart');
+            const closeCartBtn = document.getElementById('close-cart');
+            const cartList = document.getElementById('cart-list');
+            const cartTotalSpan = document.getElementById('cart-total');
+            const cartCountSpan = document.getElementById('cart-count');
+            const clearCartBtn = document.getElementById('clear-cart');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const orderFormContainer = document.getElementById('order-form-container');
+            const deliveryForm = document.getElementById('delivery-form');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+
+            // Переключение категорий
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Убираем активный класс у всех
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    // Добавляем текущему
+                    btn.classList.add('active');
+                    // Получаем категорию
+                    currentCategory = btn.dataset.category;
+                    // Рендерим меню по категории
+                    renderMenu(currentCategory);
+                });
+            });
+
+            // Рендер меню по категории
+            function renderMenu(category = 'all') {
+                menuGrid.innerHTML = '';
+                
+                let filteredItems = menuItems;
+                if (category !== 'all') {
+                    filteredItems = menuItems.filter(item => item.category === category);
+                }
+                
+                filteredItems.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="card-img" style="background-image: url('${item.img}');"></div>
+                        <div class="card-content">
+                            <div class="card-title">${item.name}</div>
+                            <div class="card-desc">${item.desc}</div>
+                            <div class="card-bottom">
+                                <span class="price">${item.price} ₽</span>
+                                <button class="add-to-cart" data-id="${item.id}">+</button>
+                            </div>
+                        </div>
+                    `;
+                    menuGrid.appendChild(card);
+                });
+
+                // Добавляем слушатели на "+"
+                document.querySelectorAll('.add-to-cart').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = parseInt(e.target.dataset.id);
+                        addToCart(id);
+                    });
+                });
+            }
+
+            // Добавить в корзину
+            function addToCart(id) {
+                const item = menuItems.find(i => i.id === id);
+                if (!item) return;
+                const existing = cart.find(i => i.id === id);
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    cart.push({ ...item, quantity: 1 });
+                }
+                updateCart();
+            }
+
+            // Удалить (уменьшить количество)
+            function removeFromCart(id) {
+                const index = cart.findIndex(i => i.id === id);
+                if (index !== -1) {
+                    if (cart[index].quantity > 1) {
+                        cart[index].quantity--;
+                    } else {
+                        cart.splice(index, 1);
+                    }
+                }
+                updateCart();
+            }
+
+            // Очистить корзину
+            function clearCart() {
+                cart = [];
+                updateCart();
+            }
+
+            // Обновление UI и localStorage
+            function updateCart() {
+                // Сохраняем
+                localStorage.setItem('imperiaCart', JSON.stringify(cart));
+
+                // Счетчик и сумма в шапке
+                const totalSum = cart.reduce((acc, i) => acc + i.price * i.quantity, 0);
+                cartCountSpan.innerText = totalSum;
+
+                // Если корзина пуста
+                if (cart.length === 0) {
+                    cartList.innerHTML = '<li style="text-align: center; padding: 1rem; background: #ecd6b9; border-radius: 30px;">🛒 Корзина пуста. Добавьте вкусняшки!</li>';
+                    cartTotalSpan.innerText = '0 ₽';
+                    return;
+                }
+
+                // Рендер списка корзины
+                let html = '';
+                cart.forEach(item => {
+                    html += `
+                        <li class="cart-item">
+                            <span class="cart-item-name">${item.name} x${item.quantity}</span>
+                            <div class="cart-item-controls">
+                                <span class="cart-item-price">${item.price * item.quantity} ₽</span>
+                                <button class="cart-item-remove" data-id="${item.id}">−</button>
+                            </div>
+                        </li>
+                    `;
+                });
+                cartList.innerHTML = html;
+
+                // Добавляем обработчики на кнопки удаления (−)
+                document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const id = parseInt(e.target.dataset.id);
+                        removeFromCart(id);
+                    });
+                });
+
+                // Обновить общую сумму
+                const total = cart.reduce((acc, i) => acc + i.price * i.quantity, 0);
+                cartTotalSpan.innerText = total + ' ₽';
+            }
+
+            // Открыть модалку корзины
+            openCartBtn.addEventListener('click', () => {
+                cartModal.style.display = 'flex';
+                orderFormContainer.style.display = 'none';
+            });
+
+            // Закрыть модалку
+            closeCartBtn.addEventListener('click', () => {
+                cartModal.style.display = 'none';
+            });
+
+            // Клик вне модалки — закрыть
+            cartModal.addEventListener('click', (e) => {
+                if (e.target === cartModal) cartModal.style.display = 'none';
+            });
+
+            // Очистить корзину
+            clearCartBtn.addEventListener('click', () => {
+                clearCart();
+            });
+
+            // Кнопка "Оформить доставку" - показать форму
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    alert('Корзина пуста! Добавьте блюда для заказа.');
+                    return;
+                }
+                orderFormContainer.style.display = 'block';
+            });
+
+            // Обработка отправки формы заказа
+            deliveryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (cart.length === 0) {
+                    alert('Ваша корзина пуста');
+                    return;
+                }
+
+                alert('Спасибо! Ваш заказ принят. Скоро с вами свяжется оператор для подтверждения. Приятного аппетита!');
+                
+                // Очистить корзину, закрыть модалку, сбросить форму
+                clearCart();
+                cartModal.style.display = 'none';
+                deliveryForm.reset();
+                orderFormContainer.style.display = 'none';
+            });
+
+            // Инициализация
+            renderMenu('all');
+            updateCart();
+        })();
+    </script>
+</body>
+</html>
